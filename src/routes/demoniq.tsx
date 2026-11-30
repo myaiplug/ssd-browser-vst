@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Activity, AudioLines, ChevronDown, CircleHelp, Download, Flame, Headphones, Pause, Play, Power, RotateCcw, SlidersHorizontal, Upload, Volume2, Waves } from "lucide-react";
 
-export const Route = createFileRoute("/demoniq")({ component: Demoniq });
+export const Route = createFileRoute("/demoniq")({\n  head: () => ({ meta: [{ title: "DEMONIQ | NoDAW Labs" }, { name: "description", content: "Infernal vocal transformation and browser-based sound design by NoDAW Labs." }, { name: "theme-color", content: "#090807" }] }),\n  component: Demoniq,\n});
 
 type Preset = { name: string; group: string; pitch: number; formant: number; fire: number; space: number; mix: number; };
 const PRESETS: Preset[] = [
@@ -106,11 +106,11 @@ function Demoniq() {
   const toggleModule=(index:number)=>{
     const next=[...enabled];next[index]=!next[index];setEnabled(next);applyValues(values,next);
   };
-  const update=(key:keyof typeof values,value:number)=>{applyValues({...values,[key]:value});setStatus("PARAMETER UPDATED");};
+  const update=(key:keyof typeof values,value:number)=>{const next={...values,[key]:value};applyValues(next);if(key==="pitch"&&audioRef.current)audioRef.current.playbackRate=Math.pow(2,value/12);setStatus("PARAMETER UPDATED");};
   const reset=()=>{choosePreset(0);setEnabled([true,true,true]);applyValues({pitch:PRESETS[0].pitch,formant:PRESETS[0].formant,fire:PRESETS[0].fire,space:PRESETS[0].space,mix:PRESETS[0].mix},[true,true,true]);};
   useEffect(()=>()=>{if(audioRef.current){audioRef.current.pause();}ctxRef.current?.close();if(urlRef.current)URL.revokeObjectURL(urlRef.current);},[]);
-  const bars=Array.from({length:96},(_,i)=>{const shape=Math.abs(Math.sin(i*.19)*Math.cos(i*.071));const h=12+shape*76+Math.abs(Math.sin(i*.43))*12;return <i className="bar" key={i} style={{height:`${h}%`,"--peak":playing?1.15:1} as React.CSSProperties}/>;});
-  const knob=(key:keyof typeof values,label:string,min:number,max:number,suffix="")=><div className="knob" key={key}><div className="dial" style={{"--angle":`${((values[key]-min)/(max-min))*280}deg`} as React.CSSProperties}><i/></div><label>{label}</label><output>{values[key]}{suffix}</output><input aria-label={label} type="range" min={min} max={max} value={values[key]} onChange={e=>update(key,Number(e.target.value))}/></div>;
+  const bars=Array.from({length:96},(_,i)=>{const shape=Math.abs(Math.sin(i*.19)*Math.cos(i*.071));const h=12+shape*76+Math.abs(Math.sin(i*.43))*12;return <i className="bar" key={i} style={{height:`${h}%`,"--peak":playing?1.15:1} as CSSProperties}/>;});
+  const knob=(key:keyof typeof values,label:string,min:number,max:number,suffix="")=><div className="knob" key={key}><div className="dial" style={{"--angle":`${((values[key]-min)/(max-min))*280}deg`} as CSSProperties}><i/></div><label>{label}</label><output>{values[key]}{suffix}</output><input aria-label={label} type="range" min={min} max={max} value={values[key]} onChange={e=>update(key,Number(e.target.value))}/></div>;
   const module=(index:number,title:string,desc:string,key:keyof typeof values,min:number,max:number,suffix="")=><div className="effect" key={title}><div className="effectline"><div><div className="effectname">{title}</div><div className="effectsub">{desc}</div></div><button className={`power ${enabled[index]?"on":""}`} aria-label={`${enabled[index]?"Disable":"Enable"} ${title}`} onClick={()=>toggleModule(index)}><Power size={14}/></button></div><input className="range" aria-label={title+" amount"} type="range" min={min} max={max} value={values[key]} onChange={e=>update(key,Number(e.target.value))}/></div>;
   return <main className="dmq"><style>{CSS}</style><div className="shell">
     <header className="top"><div className="brand"><div className="sigil"><Flame size={22} strokeWidth={2.2}/></div><div><strong>DEMONIQ</strong><small>NODAW LABS · VOCAL INFERNAL ENGINE</small></div></div><div className="topright"><span className="eyebrow">BROWSER AUDIO PROCESSOR</span><span className="chip">LOCAL SIGNAL PATH</span></div></header>
@@ -123,7 +123,7 @@ function Demoniq() {
       </div><aside className="side">
         <section className="card sidecard"><div className="sidehead"><h2>Infernal modules</h2><SlidersHorizontal size={15} color="#c38b62"/></div>{module(0,"FORMANT SHIFT","VOICE CHARACTER","formant",0,100)}{module(1,"HELLFIRE DRIVE","SATURATION / GRIT","fire",0,100)}{module(2,"UNDERWORLD SPACE","DELAY / FEEDBACK","space",0,100)}</section>
         <section className="card sidecard"><div className="sidehead"><h2>Voice shaping</h2><Waves size={15} color="#c38b62"/></div><div className="knobrow">{knob("pitch","PITCH", -16,4," st")}{knob("formant","FORMANT",0,100,"%")}{knob("fire","DRIVE",0,100,"%")}</div></section>
-        <section className="card sidecard"><div className="sidehead"><h2>Spatial character</h2><Headphones size={15} color="#c38b62"/></div><div className="knobrow">{knob("space","SPACE",0,100,"%")}{knob("mix","WET",0,100,"%")}<div className="knob"><div className="dial" style={{"--angle":"220deg"} as React.CSSProperties}><i/></div><label>OUTPUT</label><output>−1.0 dB</output><input aria-label="Output level" type="range" min="-12" max="0" defaultValue="-1" onChange={e=>{if(nodesRef.current)nodesRef.current.output.gain.value=Math.pow(10,Number(e.target.value)/20);}}/></div></div></section>
+        <section className="card sidecard"><div className="sidehead"><h2>Spatial character</h2><Headphones size={15} color="#c38b62"/></div><div className="knobrow">{knob("space","SPACE",0,100,"%")}{knob("mix","WET",0,100,"%")}<div className="knob"><div className="dial" style={{"--angle":"220deg"} as CSSProperties}><i/></div><label>OUTPUT</label><output>−1.0 dB</output><input aria-label="Output level" type="range" min="-12" max="0" defaultValue="-1" onChange={e=>{if(nodesRef.current)nodesRef.current.output.gain.value=Math.pow(10,Number(e.target.value)/20);}}/></div></div></section>
       </aside></div>
     </section><footer className="bottom"><span><span className="footbrand">DEMONIQ</span> / NoDAW Labs</span><span>PROCESSING RUNS IN YOUR BROWSER · AUDIO STAYS LOCAL</span><span>BUILD 0.1.0 · <CircleHelp size={11} style={{display:"inline",verticalAlign:"middle"}}/></span></footer>
   </div></main>;
