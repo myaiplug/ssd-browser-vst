@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Activity, ChevronDown, CircleHelp, Flame, Headphones, Pause, Play, Power, RotateCcw, SlidersHorizontal, Upload, Volume2, Waves } from "lucide-react";
 
-export const Route = createFileRoute("/demoniq")({\n  head: () => ({ meta: [{ title: "DEMONIQ | NoDAW Labs" }, { name: "description", content: "Infernal vocal transformation and browser-based sound design by NoDAW Labs." }, { name: "theme-color", content: "#090807" }] }),\n  component: Demoniq,\n});
+export const Route = createFileRoute("/demoniq")({
+  head: () => ({ meta: [{ title: "DEMONIQ | NoDAW Labs" }, { name: "description", content: "Infernal vocal transformation and browser-based sound design by NoDAW Labs." }, { name: "theme-color", content: "#090807" }] }),\n  component: Demoniq,\n});
 
 type Preset = { name: string; group: string; pitch: number; formant: number; fire: number; space: number; mix: number; };
 const PRESETS: Preset[] = [
