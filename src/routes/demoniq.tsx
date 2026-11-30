@@ -7,32 +7,32 @@ export const Route = createFileRoute("/demoniq")({
   component: Demoniq,
 });
 
-type Preset = { name: string; group: string; pitch: number; formant: number; fire: number; space: number; mix: number; };
+type Preset = { name: string; group: string; pitch: number; formant: number; fire: number; space: number; mix: number; growl?: number; };
 const PRESETS: Preset[] = [
-  {name:"The Possessed",group:"Possession",pitch:-5,formant:62,fire:24,space:38,mix:78},
-  {name:"Underworld King",group:"Possession",pitch:-12,formant:35,fire:42,space:28,mix:82},
-  {name:"Demon Choir",group:"Possession",pitch:-3,formant:74,fire:16,space:86,mix:72},
-  {name:"Hellspawn",group:"Aggressive",pitch:-9,formant:28,fire:88,space:20,mix:84},
-  {name:"Ancient Entity",group:"Possession",pitch:-7,formant:46,fire:30,space:92,mix:68},
-  {name:"Whispering Demon",group:"Whispers",pitch:-2,formant:88,fire:14,space:48,mix:55},
-  {name:"Beast Form",group:"Aggressive",pitch:-14,formant:22,fire:76,space:34,mix:90},
-  {name:"Infernal Radio",group:"Textures",pitch:-4,formant:70,fire:64,space:18,mix:74},
-  {name:"Cathedral Below",group:"Space",pitch:-6,formant:52,fire:20,space:100,mix:70},
-  {name:"Ashen Oracle",group:"Possession",pitch:-4,formant:80,fire:28,space:66,mix:67},
-  {name:"Furnace Breath",group:"Aggressive",pitch:-8,formant:32,fire:94,space:16,mix:86},
-  {name:"The Hollow",group:"Whispers",pitch:-3,formant:92,fire:12,space:74,mix:60},
-  {name:"Grave Monarch",group:"Possession",pitch:-10,formant:40,fire:52,space:46,mix:82},
-  {name:"Ritual Double",group:"Textures",pitch:-1,formant:68,fire:18,space:58,mix:62},
-  {name:"Cinder Wraith",group:"Textures",pitch:-5,formant:78,fire:44,space:80,mix:72},
-  {name:"Black Tongue",group:"Aggressive",pitch:-11,formant:30,fire:82,space:22,mix:88},
-  {name:"Dread Whisper",group:"Whispers",pitch:-2,formant:90,fire:20,space:54,mix:58},
-  {name:"Pit Choir",group:"Space",pitch:-8,formant:48,fire:36,space:96,mix:76},
-  {name:"Ember Saint",group:"Possession",pitch:-4,formant:72,fire:34,space:62,mix:70},
-  {name:"Molten Beast",group:"Aggressive",pitch:-13,formant:24,fire:90,space:30,mix:90},
-  {name:"Sulfur Chamber",group:"Space",pitch:-6,formant:56,fire:46,space:88,mix:74},
-  {name:"Broken Vessel",group:"Possession",pitch:-5,formant:64,fire:58,space:42,mix:78},
-  {name:"Abyssal Signal",group:"Textures",pitch:-3,formant:84,fire:68,space:36,mix:72},
-  {name:"Final Incantation",group:"Space",pitch:-9,formant:44,fire:56,space:100,mix:84},
+  {name:"The Possessed",group:"Possession",pitch:-5,formant:62,fire:24,space:38,mix:78,growl:68},
+  {name:"Underworld King",group:"Possession",pitch:-12,formant:35,fire:42,space:28,mix:82,growl:68},
+  {name:"Demon Choir",group:"Possession",pitch:-3,formant:74,fire:16,space:86,mix:72,growl:68},
+  {name:"Hellspawn",group:"Aggressive",pitch:-9,formant:28,fire:88,space:20,mix:84,growl:68},
+  {name:"Ancient Entity",group:"Possession",pitch:-7,formant:46,fire:30,space:92,mix:68,growl:68},
+  {name:"Whispering Demon",group:"Whispers",pitch:-2,formant:88,fire:14,space:48,mix:55,growl:68},
+  {name:"Beast Form",group:"Aggressive",pitch:-14,formant:22,fire:76,space:34,mix:90,growl:68},
+  {name:"Infernal Radio",group:"Textures",pitch:-4,formant:70,fire:64,space:18,mix:74,growl:68},
+  {name:"Cathedral Below",group:"Space",pitch:-6,formant:52,fire:20,space:100,mix:70,growl:68},
+  {name:"Ashen Oracle",group:"Possession",pitch:-4,formant:80,fire:28,space:66,mix:67,growl:68},
+  {name:"Furnace Breath",group:"Aggressive",pitch:-8,formant:32,fire:94,space:16,mix:86,growl:68},
+  {name:"The Hollow",group:"Whispers",pitch:-3,formant:92,fire:12,space:74,mix:60,growl:68},
+  {name:"Grave Monarch",group:"Possession",pitch:-10,formant:40,fire:52,space:46,mix:82,growl:68},
+  {name:"Ritual Double",group:"Textures",pitch:-1,formant:68,fire:18,space:58,mix:62,growl:68},
+  {name:"Cinder Wraith",group:"Textures",pitch:-5,formant:78,fire:44,space:80,mix:72,growl:68},
+  {name:"Black Tongue",group:"Aggressive",pitch:-11,formant:30,fire:82,space:22,mix:88,growl:68},
+  {name:"Dread Whisper",group:"Whispers",pitch:-2,formant:90,fire:20,space:54,mix:58,growl:68},
+  {name:"Pit Choir",group:"Space",pitch:-8,formant:48,fire:36,space:96,mix:76,growl:68},
+  {name:"Ember Saint",group:"Possession",pitch:-4,formant:72,fire:34,space:62,mix:70,growl:68},
+  {name:"Molten Beast",group:"Aggressive",pitch:-13,formant:24,fire:90,space:30,mix:90,growl:68},
+  {name:"Sulfur Chamber",group:"Space",pitch:-6,formant:56,fire:46,space:88,mix:74,growl:68},
+  {name:"Broken Vessel",group:"Possession",pitch:-5,formant:64,fire:58,space:42,mix:78,growl:68},
+  {name:"Abyssal Signal",group:"Textures",pitch:-3,formant:84,fire:68,space:36,mix:72,growl:68},
+  {name:"Final Incantation",group:"Space",pitch:-9,formant:44,fire:56,space:100,mix:84,growl:68},
 ];
 
 const CSS = `
@@ -112,7 +112,7 @@ const CSS = `
 function Demoniq() {
   const [presetIndex,setPresetIndex]=useState(0);
   const [enabled,setEnabled]=useState([true,true,true]);
-  const [values,setValues]=useState({pitch:PRESETS[0].pitch,formant:PRESETS[0].formant,fire:PRESETS[0].fire,space:PRESETS[0].space,mix:PRESETS[0].mix});
+  const [values,setValues]=useState({pitch:PRESETS[0].pitch,formant:PRESETS[0].formant,fire:PRESETS[0].fire,space:PRESETS[0].space,mix:PRESETS[0].mix,growl:PRESETS[0].growl??68});
   const [fileName,setFileName]=useState("");
   const [playing,setPlaying]=useState(false);
   const [hasAudio,setHasAudio]=useState(false);
@@ -134,6 +134,8 @@ function Demoniq() {
     n.highFormant.frequency.setTargetAtTime(1450+next.formant*21,ctxRef.current!.currentTime,.04);
     n.highFormant.Q.setTargetAtTime(1.1+next.formant/38,ctxRef.current!.currentTime,.04);
     n.highFormant.gain.setTargetAtTime(active[0]?Math.min(10,next.formant*.085):0,ctxRef.current!.currentTime,.04);
+    n.subGain.gain.setTargetAtTime(active[0]?Math.pow(next.growl/100,1.7)*.11:0,ctxRef.current!.currentTime,.08);
+    n.subOsc.frequency.setTargetAtTime(42+next.growl*.48,ctxRef.current!.currentTime,.08);
     const amount=active[1]?next.fire/100:0;
     const curve=new Float32Array(2048);for(let i=0;i<curve.length;i++){const x=i*2/(curve.length-1)-1;curve[i]=(1+amount*18)*x/(1+amount*18*Math.abs(x));}
     n.shaper.curve=amount>0?curve:null;
@@ -167,7 +169,7 @@ function Demoniq() {
     shaper.connect(convolver);convolver.connect(reverbGain);reverbGain.connect(output);
     shaper.connect(chorusDelay);chorusDelay.connect(chorusGain);chorusGain.connect(output);
     output.connect(ctx.destination);
-    ctxRef.current=ctx;nodesRef.current={lowShelf,formant,formantGain,highFormant,shaper,dry,wet,delay,feedback,convolver,reverbGain,chorusDelay,chorusLfo,chorusDepth,chorusGain,output};setIsReady(true);applyValues(values);
+    ctxRef.current=ctx;nodesRef.current={lowShelf,formant,formantGain,highFormant,shaper,dry,wet,delay,feedback,convolver,reverbGain,chorusDelay,chorusLfo,chorusDepth,chorusGain,subOsc,subGain,output};setIsReady(true);applyValues(values);
   };
   const loadFile=(file?:File)=>{
     if(!file)return;if(urlRef.current)URL.revokeObjectURL(urlRef.current);
@@ -180,13 +182,13 @@ function Demoniq() {
     else{el.pause();setPlaying(false);setStatus("SIGNAL PAUSED");}
   };
   const choosePreset=(index:number)=>{
-    setPresetIndex(index);const p=PRESETS[index];const next={pitch:p.pitch,formant:p.formant,fire:p.fire,space:p.space,mix:p.mix};applyValues(next);setStatus("PRESET LOADED · "+p.name.toUpperCase());
+    setPresetIndex(index);const p=PRESETS[index];const next={pitch:p.pitch,formant:p.formant,fire:p.fire,space:p.space,mix:p.mix,growl:p.growl??68};applyValues(next);setStatus("PRESET LOADED · "+p.name.toUpperCase());
   };
   const toggleModule=(index:number)=>{
     const next=[...enabled];next[index]=!next[index];setEnabled(next);applyValues(values,next);
   };
   const update=(key:keyof typeof values,value:number)=>{const next={...values,[key]:value};applyValues(next);if(key==="pitch"&&audioRef.current)audioRef.current.playbackRate=Math.pow(2,value/12);setStatus("PARAMETER UPDATED");};
-  const reset=()=>{choosePreset(0);setEnabled([true,true,true]);applyValues({pitch:PRESETS[0].pitch,formant:PRESETS[0].formant,fire:PRESETS[0].fire,space:PRESETS[0].space,mix:PRESETS[0].mix},[true,true,true]);};
+  const reset=()=>{choosePreset(0);setEnabled([true,true,true]);applyValues({pitch:PRESETS[0].pitch,formant:PRESETS[0].formant,fire:PRESETS[0].fire,space:PRESETS[0].space,mix:PRESETS[0].mix,growl:PRESETS[0].growl??68},[true,true,true]);};
   useEffect(()=>()=>{if(audioRef.current){audioRef.current.pause();}ctxRef.current?.close();if(urlRef.current)URL.revokeObjectURL(urlRef.current);},[]);
   const bars=Array.from({length:96},(_,i)=>{const shape=Math.abs(Math.sin(i*.19)*Math.cos(i*.071));const h=12+shape*76+Math.abs(Math.sin(i*.43))*12;return <i className="bar" key={i} style={{height:`${h}%`,"--peak":playing?1.15:1} as CSSProperties}/>;});
   const knob=(key:keyof typeof values,label:string,min:number,max:number,suffix="")=><div className="knob" key={key}><div className="dial" style={{"--angle":`${((values[key]-min)/(max-min))*280}deg`} as CSSProperties}><i/></div><label>{label}</label><output>{values[key]}{suffix}</output><input aria-label={label} type="range" min={min} max={max} value={values[key]} onChange={e=>update(key,Number(e.target.value))}/></div>;
@@ -204,7 +206,7 @@ function Demoniq() {
         <section className="card lower"><div className="lowercard"><div className="lowerhead"><h2>Input / output level</h2><Activity size={15} color="#bd7950"/></div><div className="meter"><span style={{width:hasAudio?"76%":"0%"}}/></div><div className="meterlabels"><span>−60 dBFS</span><span>{hasAudio?"SIGNAL PRESENT":"NO INPUT"}</span><span>0 dBFS</span></div></div><div className="lowercard"><div className="lowerhead"><h2>Blend control</h2><span className="rangevalue">{values.mix}% WET</span></div><input className="range" aria-label="Wet mix" type="range" min="0" max="100" value={values.mix} onChange={e=>update("mix",Number(e.target.value))}/><div className="meterlabels"><span>DRY</span><span>PARALLEL BLEND</span><span>WET</span></div></div></section>
       </div><aside className="side">
         <section className="card sidecard"><div className="sidehead"><h2>Infernal modules</h2><SlidersHorizontal size={15} color="#c38b62"/></div>{module(0,"FORMANT SHIFT","VOICE CHARACTER","formant",0,100)}{module(1,"HELLFIRE DRIVE","SATURATION / GRIT","fire",0,100)}{module(2,"UNDERWORLD SPACE","DELAY / FEEDBACK","space",0,100)}</section>
-        <section className="card sidecard"><div className="sidehead"><h2>Voice shaping</h2><Waves size={15} color="#c38b62"/></div><div className="knobrow">{knob("pitch","PITCH", -16,4," st")}{knob("formant","FORMANT",0,100,"%")}{knob("fire","DRIVE",0,100,"%")}</div></section>
+        <section className="card sidecard"><div className="sidehead"><h2>Voice shaping</h2><Waves size={15} color="#c38b62"/></div><div className="knobrow">{knob("pitch","PITCH", -16,4," st")}{knob("formant","FORMANT",0,100,"%")}{knob("growl","SUB-GROWL",0,100,"%")}{knob("fire","DRIVE",0,100,"%")}</div></section>
         <section className="card sidecard"><div className="sidehead"><h2>Spatial character</h2><Headphones size={15} color="#c38b62"/></div><div className="knobrow">{knob("space","SPACE",0,100,"%")}{knob("mix","WET",0,100,"%")}<div className="knob"><div className="dial" style={{"--angle":"220deg"} as CSSProperties}><i/></div><label>OUTPUT</label><output>−1.0 dB</output><input aria-label="Output level" type="range" min="-12" max="0" defaultValue="-1" onChange={e=>{if(nodesRef.current)nodesRef.current.output.gain.value=Math.pow(10,Number(e.target.value)/20);}}/></div></div></section>
       </aside></div>
     </section><footer className="bottom"><span><span className="footbrand">DEMONIQ</span> / NoDAW Labs</span><span>PROCESSING RUNS IN YOUR BROWSER · AUDIO STAYS LOCAL</span><span>BUILD 0.1.0 · <CircleHelp size={11} style={{display:"inline",verticalAlign:"middle"}}/></span></footer>
