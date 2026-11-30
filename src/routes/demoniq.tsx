@@ -70,7 +70,8 @@ const CSS = `
 .dmq .bottom{background:#09080770}.dmq button:focus-visible{outline:2px solid #ff9a5d;outline-offset:3px}
 @media(min-width:1200px){.dmq .workspace{grid-template-columns:minmax(0,1fr) 320px}.dmq .display{min-height:330px}.dmq .visual{height:215px}.dmq .content{padding:28px}.dmq .sidecard{padding:20px}}
 @media(max-width:620px){.dmq .top{gap:8px}.dmq .sigil{width:36px;height:36px}.dmq .brand{gap:10px}.dmq .displayfoot{font-size:8px}.dmq .knob{padding:8px 3px}.dmq .dial{width:56px;height:56px}}
-\n`;
+
+`;
 
 function Demoniq() {
   const [presetIndex,setPresetIndex]=useState(0);
