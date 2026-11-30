@@ -158,6 +158,7 @@ function Demoniq() {
     const highFormant=ctx.createBiquadFilter();highFormant.type="peaking";highFormant.frequency.value=2200;highFormant.Q.value=2;highFormant.gain.value=2;
     const shaper=ctx.createWaveShaper();shaper.oversample="4x";
     const dry=ctx.createGain();const wet=ctx.createGain();const delay=ctx.createDelay(1);const feedback=ctx.createGain();const output=ctx.createGain();
+    const subOsc=ctx.createOscillator();subOsc.type="sawtooth";subOsc.frequency.value=72;const subFilter=ctx.createBiquadFilter();subFilter.type="lowpass";subFilter.frequency.value=145;subFilter.Q.value=.8;const subGain=ctx.createGain();subGain.gain.value=0;subOsc.connect(subFilter);subFilter.connect(subGain);subGain.connect(output);subOsc.start();
     const convolver=ctx.createConvolver();const impulseLength=Math.floor(ctx.sampleRate*2.8);const impulse=ctx.createBuffer(2,impulseLength,ctx.sampleRate);
     for(let channel=0;channel<2;channel++){const data=impulse.getChannelData(channel);for(let i=0;i<impulseLength;i++){const decay=Math.pow(1-i/impulseLength,2.7);data[i]=(Math.random()*2-1)*decay;}}
     convolver.buffer=impulse;const reverbGain=ctx.createGain();
