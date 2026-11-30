@@ -48,7 +48,29 @@ const CSS = `
 @media(max-width:900px){.dmq .workspace{grid-template-columns:1fr}.dmq .side{grid-template-columns:repeat(2,minmax(0,1fr))}.dmq .sidecard:last-child{grid-column:1/-1}}
 @media(max-width:620px){.dmq{padding:7px}.dmq .shell{border-radius:18px}.dmq .top{padding:16px;align-items:flex-start}.dmq .topright .eyebrow{display:none}.dmq .content{padding:12px;gap:12px}.dmq .titlebar{align-items:flex-start;flex-direction:column}.dmq .presetrow{grid-template-columns:1fr}.dmq .presetmeta{display:none}.dmq .display{padding:13px;min-height:260px}.dmq .visual{height:155px}.dmq .side{grid-template-columns:1fr}.dmq .sidecard:last-child{grid-column:auto}.dmq .lower{grid-template-columns:1fr}.dmq .bottom{padding:13px 16px;flex-wrap:wrap}.dmq .brand strong{font-size:14px}.dmq .brand small{font-size:8px}.dmq .chip{font-size:9px;padding:7px 9px}}
 @media(prefers-reduced-motion:reduce){.dmq .heat:before,.dmq .heat:after,.dmq .bar{animation:none!important}}
-`;
+/* Instrument-grade finish */
+.dmq .shell{border-color:#563522;background:linear-gradient(135deg,#1b1511 0%,#0d0b0a 42%,#15100d 100%);box-shadow:0 34px 110px #000b,inset 0 1px #ffffff16,0 0 0 1px #ff7a3010}
+.dmq .top{background:linear-gradient(90deg,#ffffff03,transparent 60%);padding-top:24px;padding-bottom:24px}
+.dmq .sigil{position:relative;overflow:hidden}.dmq .sigil:after{content:"";position:absolute;inset:-60%;background:linear-gradient(115deg,transparent 42%,#fff5 50%,transparent 58%);transform:translateX(-55%);transition:transform .8s ease}.dmq .sigil:hover:after{transform:translateX(55%)}
+.dmq .content{gap:20px}.dmq .card{border-color:#3a2b21;background:linear-gradient(145deg,#191511 0%,#100e0c 70%);box-shadow:inset 0 1px #ffffff0b,0 12px 32px #0002;transition:border-color .2s,transform .2s}.dmq .card:hover{border-color:#59402e}
+.dmq .titlebar h1{font-weight:800;letter-spacing:-.065em}.dmq .titlebar h1 span{background:linear-gradient(95deg,#ffb86f,#ff6b2d 58%,#b83c1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dmq .chip{transition:background .18s,border-color .18s,transform .18s}.dmq .chip:hover{background:#2c180f;border-color:#a45b32;transform:translateY(-1px)}
+.dmq select{font-weight:600;box-shadow:inset 0 1px #ffffff0b;transition:border-color .2s,box-shadow .2s}.dmq select:focus-visible{border-color:#ff8547;box-shadow:0 0 0 3px #ff6b2d20;outline:none}
+.dmq .display{background:radial-gradient(ellipse at 50% 110%,#a63a102e,transparent 54%),linear-gradient(145deg,#1b130e,#0b0a09);border-color:#4a3021}
+.dmq .display:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(180deg,#ffffff04,transparent 30%,#0002);box-shadow:inset 0 0 0 1px #ffffff04}
+.dmq .heat{filter:drop-shadow(0 0 22px #e9491688)}.dmq .bar{width:clamp(2px,.26vw,4px);background:linear-gradient(0deg,#7f210f 0%,#e94b21 45%,#ff9b4b 78%,#ffe0a4 100%);box-shadow:0 0 12px #ff5b243b}
+.dmq .play{transition:transform .16s,box-shadow .16s,filter .16s}.dmq .play:hover:not(:disabled){transform:translateY(-2px) scale(1.025);filter:brightness(1.12);box-shadow:0 0 0 6px #ff6b2d18,0 0 38px #ff5c2655,inset 0 1px #fff9}.dmq .play:active:not(:disabled){transform:scale(.97)}.dmq .play:disabled{opacity:.42;cursor:not-allowed;filter:saturate(.5)}
+.dmq .transport button:not(.play){transition:color .16s,border-color .16s,background .16s}.dmq .transport button:not(.play):hover{color:#ffb078;border-color:#9b512d;background:#26170f}
+.dmq .upload{transition:border-color .18s,background .18s,color .18s}.dmq .upload:hover{border-color:#a85a30;background:#21140d;color:#ffd0a5}
+.dmq .sidecard{background:linear-gradient(145deg,#17130f,#0e0c0a)}.dmq .sidehead{padding-bottom:13px;border-bottom:1px solid #ffffff0b}.dmq .sidehead h2{font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+.dmq .effect{padding:15px 0}.dmq .effectname{letter-spacing:.1em}.dmq .power{transition:all .18s}.dmq .power:hover{border-color:#b86a3b;color:#ffb078}.dmq .power.on{background:radial-gradient(circle at 30% 20%,#5a2a13,#27130c);box-shadow:0 0 18px #ff5e2530,inset 0 1px #ffbd7b1c}
+.dmq input[type=range]{cursor:pointer}.dmq input[type=range]:focus-visible{outline:2px solid #ff9a5d;outline-offset:4px;border-radius:5px}.dmq .range{height:4px;background:#3a281c;border-radius:99px}.dmq .knob{padding:9px 6px 4px;border:1px solid #ffffff08;border-radius:12px;background:linear-gradient(180deg,#ffffff03,transparent);transition:border-color .18s,background .18s}.dmq .knob:hover{border-color:#69412b;background:#ff762b08}
+.dmq .dial{width:64px;height:64px;background:conic-gradient(from 220deg,#ff6b2d var(--angle),#3b2b20 var(--angle));box-shadow:inset 0 0 0 5px #17120e,inset 0 2px 5px #000,0 0 0 1px #68432b,0 4px 12px #0008}.dmq .dial:after{inset:10px;background:radial-gradient(circle at 33% 24%,#63412c,#21160f 72%);box-shadow:inset 0 2px 5px #0009,inset 0 1px #ffffff10}.dmq .dial i{height:13px;top:7px;box-shadow:0 0 6px #ffb07888}
+.dmq .meter{height:7px;background:repeating-linear-gradient(90deg,#2c2119 0 5px,#100e0c 5px 7px);border:1px solid #332319}.dmq .meter span{background:linear-gradient(90deg,#a52e18 0%,#ed5525 58%,#ffb76a 100%)}
+.dmq .bottom{background:#09080770}.dmq button:focus-visible{outline:2px solid #ff9a5d;outline-offset:3px}
+@media(min-width:1200px){.dmq .workspace{grid-template-columns:minmax(0,1fr) 320px}.dmq .display{min-height:330px}.dmq .visual{height:215px}.dmq .content{padding:28px}.dmq .sidecard{padding:20px}}
+@media(max-width:620px){.dmq .top{gap:8px}.dmq .sigil{width:36px;height:36px}.dmq .brand{gap:10px}.dmq .displayfoot{font-size:8px}.dmq .knob{padding:8px 3px}.dmq .dial{width:56px;height:56px}}
+\n`;
 
 function Demoniq() {
   const [presetIndex,setPresetIndex]=useState(0);
