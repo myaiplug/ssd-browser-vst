@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Activity, AudioLines, ChevronDown, CircleHelp, Download, Flame, Headphones, Pause, Play, Power, RotateCcw, SlidersHorizontal, Upload, Volume2, Waves } from "lucide-react";
+import { Activity, ChevronDown, CircleHelp, Flame, Headphones, Pause, Play, Power, RotateCcw, SlidersHorizontal, Upload, Volume2, Waves } from "lucide-react";
 
 export const Route = createFileRoute("/demoniq")({\n  head: () => ({ meta: [{ title: "DEMONIQ | NoDAW Labs" }, { name: "description", content: "Infernal vocal transformation and browser-based sound design by NoDAW Labs." }, { name: "theme-color", content: "#090807" }] }),\n  component: Demoniq,\n});
 
