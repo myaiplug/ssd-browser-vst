@@ -130,25 +130,44 @@ function Demoniq() {
     n.formant.frequency.setTargetAtTime(260+next.formant*13,ctxRef.current!.currentTime,.04);
     n.formant.Q.setTargetAtTime(0.6+next.formant/20,ctxRef.current!.currentTime,.04);
     n.formantGain.gain.setTargetAtTime(active[0]?0.12+next.formant/125:0,ctxRef.current!.currentTime,.04);
+    n.lowShelf.gain.setTargetAtTime(active[0]?-2+next.formant*.055:0,ctxRef.current!.currentTime,.04);
+    n.highFormant.frequency.setTargetAtTime(1450+next.formant*21,ctxRef.current!.currentTime,.04);
+    n.highFormant.Q.setTargetAtTime(1.1+next.formant/38,ctxRef.current!.currentTime,.04);
+    n.highFormant.gain.setTargetAtTime(active[0]?Math.min(10,next.formant*.085):0,ctxRef.current!.currentTime,.04);
     const amount=active[1]?next.fire/100:0;
     const curve=new Float32Array(2048);for(let i=0;i<curve.length;i++){const x=i*2/(curve.length-1)-1;curve[i]=(1+amount*18)*x/(1+amount*18*Math.abs(x));}
     n.shaper.curve=amount>0?curve:null;
-    n.delay.delayTime.setTargetAtTime(.04+(next.space/100)*.42,ctxRef.current!.currentTime,.04);
-    n.feedback.gain.setTargetAtTime(active[2]?Math.min(.58,next.space/190):0,ctxRef.current!.currentTime,.04);
+    n.delay.delayTime.setTargetAtTime(.045+(next.space/100)*.38,ctxRef.current!.currentTime,.04);
+    n.feedback.gain.setTargetAtTime(active[2]?Math.min(.48,next.space/215):0,ctxRef.current!.currentTime,.04);
+    n.reverbGain.gain.setTargetAtTime(active[2]?0.04+(next.space/100)*.42:0,ctxRef.current!.currentTime,.06);
+    n.chorusGain.gain.setTargetAtTime(active[2]?0.08+(next.space/100)*.18:0,ctxRef.current!.currentTime,.06);
+    n.chorusDepth.gain.setTargetAtTime(.002+(next.space/100)*.009,ctxRef.current!.currentTime,.06);
     n.wet.gain.setTargetAtTime(next.mix/100,ctxRef.current!.currentTime,.04);
-    n.dry.gain.setTargetAtTime(1-next.mix/100*.65,ctxRef.current!.currentTime,.04);
+    n.dry.gain.setTargetAtTime(1-next.mix/100*.72,ctxRef.current!.currentTime,.04);
   };
 
   const setupAudio=()=>{
     const el=audioRef.current;if(!el||ctxRef.current)return;
     const AC=window.AudioContext||(window as any).webkitAudioContext;if(!AC)return;
     const ctx:AudioContext=new AC();const source=ctx.createMediaElementSource(el);
+    const lowShelf=ctx.createBiquadFilter();lowShelf.type="lowshelf";lowShelf.frequency.value=180;lowShelf.gain.value=-1;
     const formant=ctx.createBiquadFilter();formant.type="peaking";formant.frequency.value=800;formant.Q.value=2;
     const formantGain=ctx.createGain();formantGain.gain.value=.2;
+    const highFormant=ctx.createBiquadFilter();highFormant.type="peaking";highFormant.frequency.value=2200;highFormant.Q.value=2;highFormant.gain.value=2;
     const shaper=ctx.createWaveShaper();shaper.oversample="4x";
     const dry=ctx.createGain();const wet=ctx.createGain();const delay=ctx.createDelay(1);const feedback=ctx.createGain();const output=ctx.createGain();
-    source.connect(formant);formant.connect(formantGain);formantGain.connect(shaper);shaper.connect(dry);dry.connect(output);shaper.connect(delay);delay.connect(feedback);feedback.connect(delay);delay.connect(wet);wet.connect(output);output.connect(ctx.destination);
-    ctxRef.current=ctx;nodesRef.current={formant,formantGain,shaper,dry,wet,delay,feedback,output};setIsReady(true);applyValues(values);
+    const convolver=ctx.createConvolver();const impulseLength=Math.floor(ctx.sampleRate*2.8);const impulse=ctx.createBuffer(2,impulseLength,ctx.sampleRate);
+    for(let channel=0;channel<2;channel++){const data=impulse.getChannelData(channel);for(let i=0;i<impulseLength;i++){const decay=Math.pow(1-i/impulseLength,2.7);data[i]=(Math.random()*2-1)*decay;}}
+    convolver.buffer=impulse;const reverbGain=ctx.createGain();
+    const chorusDelay=ctx.createDelay(.08);chorusDelay.delayTime.value=.022;const chorusLfo=ctx.createOscillator();chorusLfo.type="sine";chorusLfo.frequency.value=.23;
+    const chorusDepth=ctx.createGain();chorusDepth.gain.value=.006;const chorusGain=ctx.createGain();chorusLfo.connect(chorusDepth);chorusDepth.connect(chorusDelay.delayTime);chorusLfo.start();
+    source.connect(lowShelf);lowShelf.connect(formant);formant.connect(formantGain);formantGain.connect(highFormant);highFormant.connect(shaper);
+    shaper.connect(dry);dry.connect(output);
+    shaper.connect(delay);delay.connect(feedback);feedback.connect(delay);delay.connect(wet);wet.connect(output);
+    shaper.connect(convolver);convolver.connect(reverbGain);reverbGain.connect(output);
+    shaper.connect(chorusDelay);chorusDelay.connect(chorusGain);chorusGain.connect(output);
+    output.connect(ctx.destination);
+    ctxRef.current=ctx;nodesRef.current={lowShelf,formant,formantGain,highFormant,shaper,dry,wet,delay,feedback,convolver,reverbGain,chorusDelay,chorusLfo,chorusDepth,chorusGain,output};setIsReady(true);applyValues(values);
   };
   const loadFile=(file?:File)=>{
     if(!file)return;if(urlRef.current)URL.revokeObjectURL(urlRef.current);
